@@ -1,418 +1,306 @@
+# BankGuard AI – Banking Fraud Detection System
 
+**An intelligent banking fraud detection web application powered by Machine Learning.**
 
-\# BankGuard AI – Banking Fraud Detection System
+BankGuard AI is a web-based banking fraud detection system designed to identify potentially suspicious transactions, monitor banking activities, and provide fraud alerts.
 
+The project combines a Java Spring Boot application with a separate Python machine-learning evaluation workflow.
 
+## Live Demo
 
-BankGuard AI is a machine learning-based banking fraud detection system designed to identify potentially fraudulent transactions and help monitor suspicious banking activities.
+**Live Application:** https://bankguard-ai-o5j8.onrender.com
 
+**GitHub Repository:** https://github.com/YashBhand/BankGuard-AI
 
+> Note: The application is hosted on Render's free tier. After a period of inactivity, the first request may take some time while the service starts.
 
-The project combines a Java Spring Boot web application with a Python machine learning evaluation workflow.
+## Features
 
+- Banking transaction management
+- Automatic fraud prediction for submitted transactions
+- Transaction search and filtering
+- Fraud alerts dashboard
+- Transaction details
+- Transaction deletion with confirmation
+- CSV transaction export
+- Analytics dashboard with interactive charts
+- Normal and potential fraud transaction classification
+- Random Forest machine-learning models
+- Model evaluation and performance visualizations
 
+## Screenshots and Application Modules
 
-\## Features
+The application includes:
 
+- Dashboard – transaction statistics and summaries
+- Add Transaction – submit banking transactions for analysis
+- All Transactions – view and filter transaction records
+- Fraud Alerts – monitor transactions flagged as potentially fraudulent
+- Analytics & Reports – visualize transaction activity and fraud statistics
 
+## Technologies Used
 
-\- Banking transaction management
+### Backend
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Maven
 
-\- Automatic fraud prediction for submitted transactions
+### Frontend
+- HTML5
+- CSS3
+- Bootstrap
+- Thymeleaf
+- JavaScript
+- Chart.js
 
-\- Transaction search and filtering
+### Database
+- MySQL
+- TiDB Cloud
 
-\- Fraud alerts dashboard
+### Machine Learning
+- Weka
+- Random Forest
+- Python
+- Pandas
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Joblib
 
-\- Transaction details
+### Deployment and Development Tools
+- Git
+- GitHub
+- Docker
+- Render
+- TiDB Cloud
 
-\- Delete transaction functionality
+## Machine Learning Dataset
 
-\- CSV export
+The independent Python machine-learning workflow uses the Credit Card Fraud Detection dataset.
 
-\- Analytics dashboard with charts
+**Dataset characteristics:**
 
-\- Random Forest machine learning models
+| Description | Value |
+|---|---:|
+| Total transactions | 284,807 |
+| Genuine transactions | 284,315 |
+| Fraudulent transactions | 492 |
+| Total features | 30 |
+| Target column | Class |
 
-\- Model evaluation using Precision, Recall, F1-score, PR-AUC and ROC-AUC
+The dataset contains anonymized PCA-transformed features (V1–V28), transaction time, and transaction amount.
 
-\- Confusion matrix and performance visualizations
-
-
-
-\## Technologies Used
-
-
-
-\### Backend
-
-\- Java
-
-\- Spring Boot
-
-\- Spring Data JPA
-
-\- Hibernate
-
-\- Maven
-
-
-
-\### Frontend
-
-\- HTML
-
-\- CSS
-
-\- Bootstrap
-
-\- Thymeleaf
-
-\- JavaScript
-
-\- Chart.js
-
-
-
-\### Database
-
-\- MySQL
-
-
-
-\### Machine Learning
-
-\- Python
-
-\- Pandas
-
-\- Scikit-learn
-
-\- Random Forest
-
-\- Matplotlib
-
-\- Seaborn
-
-\- Joblib
-
-
-
-\## Machine Learning Dataset
-
-
-
-The Python machine learning workflow uses the Credit Card Fraud Detection dataset.
-
-
-
-Dataset characteristics:
-
-
-
-\- Total transactions: 284,807
-
-\- Genuine transactions: 284,315
-
-\- Fraudulent transactions: 492
-
-\- Total features: 30
-
-\- Target column: Class
-
-
-
-The dataset contains anonymized PCA-transformed features (V1–V28), transaction time and amount.
-
-
-
-Dataset source:
-
+**Dataset source:**  
 https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
+The original dataset is not included in this repository. Download it separately from Kaggle.
 
-
-\## Model Evaluation
-
-
+## Python Model Evaluation
 
 The temporal evaluation uses the first 80% of transactions for training and the remaining 20% for testing.
 
-
+### Evaluation Metrics
 
 | Metric | Result |
-
 |---|---:|
-
 | Precision | 97.92% |
-
 | Recall | 62.67% |
-
 | F1-score | 76.42% |
-
 | PR-AUC | 79.56% |
-
 | ROC-AUC | 93.15% |
 
-
-
-\### Confusion Matrix
-
-
+### Confusion Matrix
 
 | | Predicted Genuine | Predicted Fraud |
-
 |---|---:|---:|
-
 | Actual Genuine | 56,886 | 1 |
-
 | Actual Fraud | 28 | 47 |
-
-
 
 These results represent one held-out temporal evaluation and are not a guarantee of real-world performance.
 
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 frauddetection/
-
 │
-
-├── data/
-
-│   └── creditcard.csv
-
-│
-
 ├── ml/
-
-│   ├── inspect\_dataset.py
-
-│   ├── train\_fraud\_model.py
-
-│   ├── validate\_temporal\_model.py
-
-│   ├── model\_evaluation.py
-
-│   ├── plot\_model\_results.py
-
-│   ├── fraud\_detection\_model.pkl
-
-│   ├── fraud\_detection\_temporal\_model.pkl
-
-│   ├── model\_evaluation\_report.csv
-
-│   ├── confusion\_matrix.png
-
-│   ├── fraud\_metrics.png
-
-│   └── class\_distribution.png
-
+│   ├── inspect_dataset.py
+│   ├── train_fraud_model.py
+│   ├── validate_temporal_model.py
+│   ├── model_evaluation.py
+│   ├── plot_model_results.py
+│   ├── fraud_detection_model.pkl
+│   ├── fraud_detection_temporal_model.pkl
+│   ├── model_evaluation_report.csv
+│   ├── confusion_matrix.png
+│   ├── fraud_metrics.png
+│   └── class_distribution.png
 │
-
 ├── src/
-
 │   └── main/
-
+│       ├── java/
+│       └── resources/
 │
-
+├── Dockerfile
 ├── pom.xml
-
-└── README.md
-
+├── README.md
+└── .gitignore
 ```
 
+## Requirements
 
+To run the Java application locally:
 
-\## Requirements
+- Java JDK 21 or later
+- Maven
+- MySQL-compatible database
 
+For the Python machine-learning workflow:
 
+- Python 3
+- Required Python libraries
 
-\- Java JDK
-
-\- Maven
-
-\- MySQL Server
-
-\- Python 3
-
-\- Required Python libraries
-
-
-
-Install Python libraries:
-
-
+Install the Python dependencies:
 
 ```bash
-
 python -m pip install pandas scikit-learn matplotlib seaborn joblib
-
 ```
 
+## Database Configuration
 
+The application uses environment variables for database credentials.
 
-\## Database Setup
+Configure the following variables before running the application:
 
+```text
+DB_URL=your_database_connection_url
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
 
-
-1\. Install and start MySQL Server.
-
-2\. Create a database named:
-
-
+For a local MySQL installation, create the database:
 
 ```sql
-
-CREATE DATABASE banking\_fraud\_detection;
-
+CREATE DATABASE banking_fraud_detection;
 ```
 
+Never commit actual database passwords, API keys, or other sensitive credentials to GitHub.
 
+## Run the Application Locally
 
-3\. Configure your MySQL username and password in `application.properties`.
-
-
-
-\## Run the Application
-
-
-
-Open a terminal in the project root folder and execute:
-
-
+Clone the repository:
 
 ```bash
-
-mvn clean spring-boot:run
-
+git clone https://github.com/YashBhand/BankGuard-AI.git
 ```
 
+Navigate to the project directory:
 
+```bash
+cd BankGuard-AI
+```
+
+Build the application:
+
+```bash
+mvn clean package -DskipTests
+```
+
+Run the application:
+
+```bash
+mvn spring-boot:run
+```
 
 Open your browser:
 
-
-
+```text
 http://localhost:8080
+```
 
+Make sure the required database environment variables are configured before starting the application.
 
+## Run the Python Machine-Learning Workflow
 
-\## Run Machine Learning Scripts
+Download the Kaggle dataset and place `creditcard.csv` in the project's `data/` directory.
 
-
-
-Open the terminal inside the `ml` folder.
-
-
+Run the following commands from the project root.
 
 Inspect the dataset:
 
-
-
 ```bash
-
-python inspect\_dataset.py
-
+python ml/inspect_dataset.py
 ```
-
-
 
 Train the Random Forest model:
 
-
-
 ```bash
-
-python train\_fraud\_model.py
-
+python ml/train_fraud_model.py
 ```
-
-
 
 Train and evaluate the temporal model:
 
-
-
 ```bash
-
-python validate\_temporal\_model.py
-
+python ml/validate_temporal_model.py
 ```
-
-
 
 Generate the evaluation report:
 
-
-
 ```bash
-
-python model\_evaluation.py
-
+python ml/model_evaluation.py
 ```
-
-
 
 Generate performance charts:
 
-
-
 ```bash
-
-python plot\_model\_results.py
-
+python ml/plot_model_results.py
 ```
 
+## Deployment
 
+The web application is deployed using:
 
-\## Important Model Limitation
+- **Render:** Hosts the Spring Boot application using Docker.
+- **TiDB Cloud:** Provides the cloud-hosted MySQL-compatible database.
+- **GitHub:** Stores the project's source code and version history.
 
+The application uses environment variables to configure its cloud database connection securely.
 
+## Important Machine-Learning Limitations
 
-The Python Kaggle dataset uses anonymized PCA features, while the existing Java application uses transaction details such as amount, transaction type, merchant category, hour, recent transaction count and international status.
+The Python Kaggle dataset uses anonymized PCA features, while the Java application uses transaction details such as:
 
+- Transaction amount
+- Transaction type
+- Merchant category
+- Hour of transaction
+- Recent transaction count
+- International transaction status
 
+These are separate feature sets.
 
-These are separate feature sets. The Python temporal model is currently evaluated independently and is not directly integrated into the Java application's prediction pipeline.
+The Python temporal model is evaluated independently and is not directly integrated into the Java application's prediction pipeline.
 
+The Java application's Weka Random Forest model is a separate demonstration model trained using a small synthetic dataset.
 
+Neither model should be considered production-ready or used as the sole basis for real banking decisions.
 
-The Java application's existing Weka model is a separate demonstration model. Neither model should be considered production-ready.
+A potential fraud classification indicates that a transaction requires further review; it does not establish that fraud has occurred.
 
+## Future Improvements
 
+- Integrate a more robust machine-learning service.
+- Improve fraud detection using larger and more representative datasets.
+- Add user authentication and role-based access control.
+- Implement automated unit and integration testing.
+- Improve transaction validation and error handling.
+- Enhance model monitoring and evaluation.
+- Add advanced fraud investigation and reporting features.
 
-\## Future Improvements
+## Author
 
+Developed as a portfolio project to demonstrate skills in Java backend development, Spring Boot, database integration, web application development, Docker deployment, and machine learning.
 
-
-\- Integrate a compatible machine learning service.
-
-\- Improve fraud detection using additional real-world datasets.
-
-\- Add user authentication and role-based access.
-
-\- Add automated unit and integration testing.
-
-\- Improve transaction validation and error handling.
-
-\- Deploy the application to a cloud platform.
-
-\- Add advanced fraud monitoring and reporting.
-
-
-
-\## Author
-
-
-
-Developed as a portfolio project to demonstrate Java backend development, database integration, web development and machine learning.
-
-
-
+**Project:** BankGuard AI – Banking Fraud Detection System
