@@ -1,0 +1,52 @@
+
+@relation banking_fraud_detection
+
+@attribute amount numeric
+@attribute transactionType {Credit,Debit}
+@attribute merchantCategory {Shopping,Salary,Food,Travel,Entertainment,Electronics}
+@attribute hourOfDay numeric
+@attribute transactionsLast24h numeric
+@attribute isInternational {0,1}
+@attribute fraud {0,1}
+
+@data
+500,Debit,Shopping,10,2,0,0
+1200,Credit,Salary,9,1,0,0
+250,Debit,Food,13,3,0,0
+800,Debit,Shopping,15,2,0,0
+1500,Debit,Travel,11,1,0,0
+300,Debit,Food,19,4,0,0
+2000,Credit,Salary,10,1,0,0
+700,Debit,Entertainment,20,2,0,0
+950,Debit,Shopping,14,3,0,0
+400,Debit,Food,12,2,0,0
+5000,Debit,Shopping,16,3,0,0
+8000,Debit,Electronics,18,2,0,0
+3000,Debit,Travel,21,2,0,0
+10000,Credit,Salary,14,1,0,0
+2500,Debit,Entertainment,8,3,0,0
+15000,Debit,Shopping,17,4,0,0
+20000,Debit,Travel,12,2,0,0
+6000,Debit,Food,22,3,0,0
+12000,Debit,Electronics,11,2,1,0
+18000,Debit,Shopping,15,4,1,0
+50000,Debit,Electronics,2,15,1,1
+75000,Debit,Electronics,3,18,1,1
+60000,Debit,Travel,1,12,1,1
+90000,Debit,Shopping,2,20,1,1
+45000,Debit,Electronics,4,14,1,1
+80000,Debit,Travel,3,16,1,1
+55000,Debit,Shopping,1,13,1,1
+70000,Debit,Electronics,2,19,1,1
+65000,Debit,Travel,4,17,1,1
+95000,Debit,Electronics,3,22,1,1
+90000,Debit,Electronics,16,20,1,1
+85000,Debit,Electronics,12,18,1,1
+70000,Debit,Shopping,14,15,1,1
+60000,Debit,Travel,18,16,1,1
+95000,Debit,Electronics,10,22,1,1
+50000,Debit,Shopping,11,14,1,1
+78000,Debit,Travel,20,19,1,1
+88000,Debit,Electronics,8,21,1,1
+65000,Debit,Shopping,16,17,1,1
+72000,Debit,Electronics,13,18,1,1

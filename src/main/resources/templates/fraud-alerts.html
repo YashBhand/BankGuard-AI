@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fraud Alerts | BankGuard AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #101d35;
+        }
+
+        .navbar-brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .page-subtitle {
+            color: #718096;
+        }
+
+        .alert-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #dc3545;
+        }
+
+        .alert-count {
+            color: #dc3545;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .summary-icon {
+            width: 55px;
+            height: 55px;
+            background: #fff0f0;
+            color: #dc3545;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .alert-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #dc3545;
+        }
+
+        .alert-title {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .severity-label {
+            background: #fff0f0;
+            color: #dc3545;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .detail-box {
+            background: #f8f9fc;
+            border-radius: 9px;
+            padding: 13px;
+            height: 100%;
+        }
+
+        .detail-label {
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            color: #14294b;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .amount-value {
+            color: #dc3545;
+            font-size: 18px;
+        }
+
+        .review-message {
+            background: #fff8e6;
+            color: #856404;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 13px;
+        }
+
+        .empty-card {
+            background: white;
+            padding: 50px 25px;
+            border-radius: 14px;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            color: #198754;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8793a7;
+            font-size: 13px;
+            margin: 35px 0;
+        }
+
+        @media (max-width: 576px) {
+            .page-container {
+                margin-top: 25px;
+            }
+
+            .alert-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            BankGuard AI
+        </a>
+
+        <div class="ms-auto">
+
+            <a href="/dashboard"
+               class="btn btn-outline-light btn-sm me-1">
+                Dashboard
+            </a>
+
+            <a href="/transactions"
+               class="btn btn-outline-light btn-sm me-1">
+                Transactions
+            </a>
+
+            <a href="/fraud-alerts"
+               class="btn btn-danger btn-sm">
+                ⚠ Fraud Alerts
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container page-container">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            <span class="text-danger">⚠</span>
+            Fraud Alerts
+        </h2>
+
+        <p class="page-subtitle">
+            Monitor transactions identified as potentially fraudulent
+            by the Random Forest model.
+        </p>
+
+    </div>
+
+    <!-- Alert Summary -->
+    <div class="alert-summary">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3">
+
+            <div>
+
+                <div class="detail-label">
+                    TOTAL POTENTIAL FRAUD ALERTS
+                </div>
+
+                <div class="alert-count"
+                     th:text="${totalFraudAlerts}">
+                    0
+                </div>
+
+                <div class="text-secondary small">
+                    Transactions classified as POTENTIAL FRAUD
+                </div>
+
+            </div>
+
+            <div class="summary-icon">
+                ⚠
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fraud Alert Cards -->
+    <div th:if="${not #lists.isEmpty(fraudAlerts)}">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap mt-4 mb-2">
+
+            <h5 class="fw-bold mb-0">
+                Detected Fraud Transactions
+            </h5>
+
+            <span class="badge bg-danger">
+                Requires Review
+            </span>
+
+        </div>
+
+        <div th:each="transaction : ${fraudAlerts}"
+             class="alert-card">
+
+            <!-- Alert Header -->
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-2 mb-4">
+
+                <div>
+                    <h5 class="alert-title mb-1">
+                        ⚠ Potential Fraud Detected
+                    </h5>
+
+                    <small class="text-secondary">
+                        Transaction ID:
+                        <span th:text="${transaction.id}"></span>
+                    </small>
+                </div>
+
+                <span class="severity-label">
+                    HIGH PRIORITY
+                </span>
+
+            </div>
+
+            <!-- Transaction Information -->
+            <div class="row g-3">
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Account Number
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.accountNumber}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Transaction Amount
+                        </div>
+
+                        <div class="detail-value amount-value">
+                            ₹<span th:text="${#numbers.formatDecimal(transaction.amount, 1, 2)}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Transaction Type
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.transactionType}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Merchant
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.merchant}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Merchant Category
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.merchantCategory}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Location
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.location}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Transactions Last 24 Hours
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.transactionsLast24h}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            International Transaction
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.international ? 'Yes' : 'No'}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Transaction Date
+                        </div>
+
+                        <div class="detail-value"
+                             th:text="${transaction.transactionDate != null ? #temporals.format(transaction.transactionDate, 'dd-MM-yyyy HH:mm') : 'Not Available'}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="detail-label">
+                            Machine Learning Status
+                        </div>
+
+                        <div class="detail-value text-danger">
+                            POTENTIAL FRAUD
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Review Message -->
+            <div class="review-message mb-3">
+                <strong>Review Required:</strong>
+                This transaction was flagged by the ML model.
+                It should be investigated before taking any action.
+            </div>
+
+            <!-- Action -->
+            <div class="d-flex justify-content-end">
+
+                <a th:href="@{/transaction/{id}(id=${transaction.id})}"
+                   class="btn btn-outline-danger btn-sm">
+                    View Transaction Details →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- No Alerts -->
+    <div th:if="${#lists.isEmpty(fraudAlerts)}"
+         class="empty-card">
+
+        <div class="empty-icon">
+            ✓
+        </div>
+
+        <h4 class="text-success">
+            No Fraud Alerts
+        </h4>
+
+        <p class="text-secondary mb-0">
+            No transactions have currently been classified
+            as potentially fraudulent.
+        </p>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-4">
+
+        <a href="/dashboard" class="btn btn-primary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        BankGuard AI | Intelligent Banking Fraud Detection System
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Transaction - BankGuard AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">BankGuard AI</a>
+        <a class="btn btn-outline-light" th:href="@{/transactions}">
+            View Transactions
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow border-0 mx-auto" style="max-width: 750px;">
+
+        <div class="card-header bg-primary text-white p-3">
+            <h3 class="mb-0">Add New Transaction</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form th:action="@{/save-transaction}"
+                  th:object="${transaction}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" th:field="*{accountNumber}"
+                           class="form-control" required maxlength="30">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Transaction Amount (₹)</label>
+                    <input type="number" th:field="*{amount}"
+                           class="form-control" min="0.01"
+                           step="0.01" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Transaction Type</label>
+                    <select th:field="*{transactionType}"
+                            class="form-select" required>
+                        <option value="">Select transaction type</option>
+                        <option value="Credit">Credit</option>
+                        <option value="Debit">Debit</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Merchant Name</label>
+                    <input type="text" th:field="*{merchant}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Merchant Category</label>
+                    <select th:field="*{merchantCategory}"
+                            class="form-select" required>
+                        <option value="">Select merchant category</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Electronics">Electronics</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Transaction Location</label>
+                    <input type="text" th:field="*{location}"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Transactions in Last 24 Hours
+                    </label>
+                    <input type="number"
+                           th:field="*{transactionsLast24h}"
+                           class="form-control" min="0" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        International Transaction?
+                    </label>
+
+                    <select th:field="*{international}"
+                            class="form-select" required>
+                        <option value="false">No - Domestic</option>
+                        <option value="true">Yes - International</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Save Transaction
+                </button>
+
+                <a th:href="@{/transactions}"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

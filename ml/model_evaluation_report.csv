@@ -1,0 +1,2 @@
+Test Transactions,Fraud Cases,Genuine Cases,Precision,Recall,F1 Score,PR-AUC,ROC-AUC,True Negatives,False Positives,False Negatives,True Positives
+56962,75,56887,0.9791666666666666,0.6266666666666667,0.7642276422764228,0.7955617388767954,0.9314697558317366,56886,1,28,47

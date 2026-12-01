@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | BankGuard AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #f3f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #101d35;
+        }
+
+        .navbar-brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            min-height: 125px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-title {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #14294b;
+            margin-top: 10px;
+        }
+
+        .normal-number {
+            color: #198754;
+        }
+
+        .fraud-number {
+            color: #dc3545;
+        }
+
+        .unanalyzed-number {
+            color: #fd9d00;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .chart-title {
+            font-weight: bold;
+            color: #14294b;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8793a7;
+            font-size: 13px;
+            margin: 35px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            BankGuard AI
+        </a>
+
+        <div class="ms-auto">
+
+            <a href="/dashboard"
+               class="btn btn-outline-light btn-sm me-1">
+                Dashboard
+            </a>
+
+            <a href="/transactions"
+               class="btn btn-outline-light btn-sm me-1">
+                Transactions
+            </a>
+
+            <a href="/fraud-alerts"
+               class="btn btn-outline-light btn-sm me-1">
+                Fraud Alerts
+            </a>
+
+            <a href="/analytics"
+               class="btn btn-primary btn-sm">
+                Analytics
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container page-container">
+
+    <!-- Heading -->
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Analytics & Reports
+        </h2>
+
+        <p class="text-secondary">
+            Analyze transaction activity and fraud detection statistics.
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-title">Total Transactions</div>
+                <div class="stat-number"
+                     th:text="${totalTransactions}">
+                    0
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-title">Normal Transactions</div>
+                <div class="stat-number normal-number"
+                     th:text="${normalTransactions}">
+                    0
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-title">Potential Fraud</div>
+                <div class="stat-number fraud-number"
+                     th:text="${fraudTransactions}">
+                    0
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-title">Not Analyzed</div>
+                <div class="stat-number unanalyzed-number"
+                     th:text="${notAnalyzedTransactions}">
+                    0
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Amount Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-title">
+                    Total Transaction Amount
+                </div>
+
+                <div class="stat-number">
+                    ₹<span th:text="${#numbers.formatDecimal(totalAmount, 1, 2)}">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-title">
+                    Average Transaction Amount
+                </div>
+
+                <div class="stat-number">
+                    ₹<span th:text="${#numbers.formatDecimal(averageAmount, 1, 2)}">0.00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4">
+
+        <!-- Fraud Distribution Chart -->
+        <div class="col-lg-6">
+
+            <div class="chart-card">
+
+                <h5 class="chart-title">
+                    Transaction Status Distribution
+                </h5>
+
+                <div class="chart-container">
+                    <canvas id="fraudChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Merchant Category Chart -->
+        <div class="col-lg-6">
+
+            <div class="chart-card">
+
+                <h5 class="chart-title">
+                    Merchant Category Analysis
+                </h5>
+
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fraud Share -->
+    <div class="chart-card mt-4">
+
+        <h5 class="chart-title">
+            Potential Fraud Share
+        </h5>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span class="text-secondary">
+                Share of all recorded transactions
+            </span>
+
+            <strong class="text-danger">
+                <span th:text="${#numbers.formatDecimal(fraudShare, 1, 2)}">0.00</span>%
+            </strong>
+
+        </div>
+
+        <div class="progress" style="height: 12px;">
+
+            <div class="progress-bar bg-danger"
+                 role="progressbar"
+                 th:style="'width: ' + ${fraudShare} + '%'">
+            </div>
+
+        </div>
+
+        <p class="text-secondary small mt-3 mb-0">
+            This percentage represents transactions classified as
+            potential fraud, not the machine learning model's accuracy.
+        </p>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-4">
+
+        <a href="/dashboard" class="btn btn-primary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        BankGuard AI | Intelligent Banking Fraud Detection System
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script th:inline="javascript">
+
+    const normalTransactions = /*[[${normalTransactions}]]*/ 0;
+    const fraudTransactions = /*[[${fraudTransactions}]]*/ 0;
+    const notAnalyzedTransactions = /*[[${notAnalyzedTransactions}]]*/ 0;
+
+    const categoryLabels = /*[[${categoryCounts.keySet()}]]*/ [];
+    const categoryValues = /*[[${categoryCounts.values()}]]*/ [];
+
+    // Transaction Status Doughnut Chart
+    new Chart(document.getElementById('fraudChart'), {
+
+        type: 'doughnut',
+
+        data: {
+            labels: [
+                'Normal',
+                'Potential Fraud',
+                'Not Analyzed'
+            ],
+
+            datasets: [{
+                data: [
+                    normalTransactions,
+                    fraudTransactions,
+                    notAnalyzedTransactions
+                ],
+
+                backgroundColor: [
+                    '#198754',
+                    '#dc3545',
+                    '#ffc107'
+                ],
+
+                borderWidth: 2
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+
+    });
+
+    // Merchant Category Bar Chart
+    new Chart(document.getElementById('categoryChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: categoryLabels,
+
+            datasets: [{
+                label: 'Number of Transactions',
+                data: categoryValues,
+                backgroundColor: '#3157a4',
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+
+    });
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
