@@ -7,7 +7,7 @@ import weka.core.Instance;
 import weka.core.Instances;
 import weka.core.converters.ArffLoader;
 
-import java.io.File;
+import java.io.InputStream;
 
 public class FraudDetectionModel {
 
@@ -19,11 +19,27 @@ public class FraudDetectionModel {
 
         ArffLoader loader = new ArffLoader();
 
-        loader.setFile(new File(
-                "src/main/resources/dataset/transactions.arff"
-        ));
+        // Load the ARFF dataset from the application classpath.
+        // This works both locally and inside the deployed JAR.
+        try (InputStream inputStream =
+                     getClass().getResourceAsStream(
+                             "/dataset/transactions.arff")) {
 
-        dataset = loader.getDataSet();
+            if (inputStream == null) {
+                throw new IllegalStateException(
+                        "Training dataset not found: /dataset/transactions.arff"
+                );
+            }
+
+            loader.setSource(inputStream);
+            dataset = loader.getDataSet();
+        }
+
+        if (dataset == null || dataset.numInstances() == 0) {
+            throw new IllegalStateException(
+                    "Training dataset is empty or could not be loaded."
+            );
+        }
 
         dataset.setClassIndex(dataset.numAttributes() - 1);
 
@@ -49,13 +65,11 @@ public class FraudDetectionModel {
             String isInternational
     ) throws Exception {
 
-        // Create a new transaction instance
         Instance newTransaction =
                 new DenseInstance(dataset.numAttributes());
 
         newTransaction.setDataset(dataset);
 
-        // Set transaction details
         newTransaction.setValue(0, amount);
         newTransaction.setValue(1, transactionType);
         newTransaction.setValue(2, merchantCategory);
@@ -63,10 +77,8 @@ public class FraudDetectionModel {
         newTransaction.setValue(4, transactionsLast24h);
         newTransaction.setValue(5, isInternational);
 
-        // Mark fraud class as unknown for prediction
         newTransaction.setMissing(dataset.classIndex());
 
-        // Get prediction
         double prediction =
                 randomForest.classifyInstance(newTransaction);
 
